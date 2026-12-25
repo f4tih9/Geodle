@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hızlı Testler | Ülke Tahmin</title>
+<style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f2e8cf; 
+            color: #000;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        /* Üst Menü (Header) */
+        .header {
+            background-color: #fdfbf7;
+            border: 3px solid #000;
+            border-radius: 18px;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 4px 4px 0px #000;
+            margin-bottom: 35px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .profile-icon {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #000;
+            border-radius: 50%;
+            padding: 2px;
+        }
+
+        .games-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Oyun Kartı Ortak Özellikleri */
+        .game-card {
+            width: 210px;
+            height: 210px;
+            border: 3px solid #000;
+            border-radius: 20px;
+            box-shadow: 5px 5px 0px #000;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .game-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px #000;
+        }
+
+        .game-card:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        /* Kart Renkleri */
+        .card-green {
+            background-color: #8ce1a6;
+        }
+
+        .card-blue {
+            background-color: #9cdbfe;
+        }
+
+        .section-title { margin: 0 0 16px; font-size: 24px; }
+        .games-grid + .section-title { margin-top: 36px; }
+        .text-card { flex-direction: column; gap: 10px; color: #000; text-align: center; font-size: 20px; font-weight: 700; padding: 14px; }
+        .text-card b { font-size: 56px; }
+        @media (max-width: 480px) { .game-card { width: calc(50% - 10px); height: auto; aspect-ratio: 1; } }
+    </style>
+<style>
+.panel{background:#fdfbf7;border:3px solid #000;border-radius:20px;box-shadow:5px 5px 0 #000;padding:24px;text-align:center}
+.panel button{display:block;width:100%;margin-top:14px;padding:14px;font-size:17px;font-weight:700;color:#000;background:#fff;border:3px solid #000;border-radius:14px;cursor:pointer}
+.panel button.ok{background:#8ce1a6}.panel button.no{background:#ff8a8a}
+.panel img{width:220px;max-width:100%;border:2px solid #000;margin-top:14px}
+.bar{height:14px;border:3px solid #000;border-radius:9px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:#8ce1a6;transition:width .5s}
+.art{width:180px;max-width:100%;background:#85c9f2;border-radius:18px}
+.konfeti{position:fixed;top:-20px;width:10px;height:16px;pointer-events:none;animation:dus 2.5s ease-in forwards}
+@keyframes dus{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:no-preference){
+.panel button{animation:gir .35s backwards;transition:transform .15s}
+.panel button:nth-of-type(2){animation-delay:.07s}.panel button:nth-of-type(3){animation-delay:.14s}.panel button:nth-of-type(4){animation-delay:.21s}
+.panel button:enabled:hover{transform:translateY(-3px)}
+.panel button.ok{animation:zipla .5s}.panel button.no{animation:salla .4s}}
+@keyframes gir{from{opacity:0;transform:translateX(30px)}}
+@keyframes zipla{40%{transform:scale(1.06)}}
+@keyframes salla{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.panel img.bayrak{width:48px;margin:0 12px 0 0;vertical-align:middle;border:1px solid #000}
+.panel img.bayrak.buyuk{display:block;width:180px;margin:12px auto}
+.panel button.devam{background:#2f6fed;color:#fff}
+</style>
+</head>
+<body>
+<div class="app-container">
+<header class="header">
+            <div class="logo-container">
+                <svg class="logo-icon" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="38" stroke="#000" stroke-width="5" fill="#fcfbf7"/>
+                    <polygon points="50,18 62,50 50,82 38,50" fill="#fff" stroke="#000" stroke-width="3"/>
+                    <polygon points="50,18 62,50 50,50" fill="#000"/>
+                    <polygon points="50,50 38,50 50,82" fill="#000"/>
+                    <path d="M58 22 C58 15 50 12 50 20 C50 27 58 32 58 32 C58 32 66 27 66 20 C66 15 58 15 58 22 Z" fill="#e63946" stroke="#000" stroke-width="2"/>
+                </svg>
+                <span class="logo-text">Ülke Tahmin</span>
+            </div>
+            
+            <a href="index.html" class="profile-btn" style="color:#000">Ana sayfa</a>
+        </header>
+<div class="panel" id="app">Yükleniyor...</div>
+</div>
+<script>
+const app=document.getElementById('app'),mix=a=>[...a].sort(()=>Math.random()-.5);
+const caps={tr:'Ankara',de:'Berlin',fr:'Paris',it:'Roma',es:'Madrid',gr:'Atina',pl:'Varşova',se:'Stockholm',no:'Oslo',ru:'Moskova',eg:'Kahire',ng:'Abuja',ke:'Nairobi',ma:'Rabat',ir:'Tahran',in:'Yeni Delhi',cn:'Pekin',jp:'Tokyo',kr:'Seul',id:'Cakarta',au:'Canberra',nz:'Wellington',ca:'Ottawa',us:'Washington',mx:'Meksiko',br:'Brasília',ar:'Buenos Aires',pe:'Lima',co:'Bogotá',bg:'Sofya',ge:'Tiflis',az:'Bakü',iq:'Bağdat',sy:'Şam',at:'Viyana',ch:'Bern',pt:'Lizbon',nl:'Amsterdam',be:'Brüksel',ua:'Kiev'};
+const names={baskent:'Başkent turu',alan:'Hangisi daha büyük?',nufus:'Nüfus düellosu',komsu:'Komşu avı'};
+function bayrak(c,el,cls=''){const f=document.createElement('img');f.src=`https://flagcdn.com/w320/${c.kod.toLowerCase()}.png`;f.alt='';f.className='bayrak '+cls;el.prepend(f)}
+let id=new URLSearchParams(location.search).get('oyun');if(!names[id])id='baskent';
+function add(tag,text){const e=document.createElement(tag);e.textContent=text;app.append(e);return e}
+const gorulen=new Set();
+function play(db,i,score){
+ if(i===0)gorulen.clear();
+ const yeni=c=>!gorulen.has(c.ad);
+ app.innerHTML='';add('img','').src='ikon-'+id+'.svg';app.lastChild.className='art';app.lastChild.alt='';add('h2',names[id]);
+ const bar=add('div','');bar.className='bar';const dolu=bar.appendChild(document.createElement('i'));dolu.style.width=Math.max(i-1,0)*10+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>dolu.style.width=i*10+'%'));
+ if(i===10){if(score>=7&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let k=0;k<60;k++){const p=document.createElement('i');p.className='konfeti';p.style.cssText=`left:${Math.random()*100}%;background:hsl(${k*47},85%,60%);animation-delay:${Math.random()}s`;document.body.append(p);setTimeout(()=>p.remove(),4000)}add('p',`10 sorudan ${score} doğru.`);add('button','Tekrar oyna').onclick=()=>play(db,0,0);return}
+ add('p',`Soru ${i+1}/10, puan ${score}`);
+ let opts,right,label=c=>c.ad;
+ if(id==='baskent'){const pool=db.filter(c=>caps[c.kod.toLowerCase()]);right=mix(pool.filter(yeni))[0];gorulen.add(right.ad);opts=[right,...mix(pool.filter(c=>c!==right)).slice(0,3)];label=c=>caps[c.kod.toLowerCase()];add('h3',right.ad+' ülkesinin başkenti neresi?');const ust=app.querySelector('.art');ust.src=`https://flagcdn.com/w320/${right.kod.toLowerCase()}.png`;ust.className='bayrak buyuk'}
+ else if(id==='komsu'){const find=n=>db.find(c=>c.ad===n);const uygun=n=>find(n)&&yeni(find(n));const c=mix(db.filter(c=>yeni(c)&&c.komsular.some(uygun)))[0];right=find(mix(c.komsular.filter(uygun))[0]);opts=[right,...mix(db.filter(o=>o!==c&&yeni(o)&&!c.komsular.includes(o.ad))).slice(0,3)];[c,...opts].forEach(o=>gorulen.add(o.ad));bayrak(c,add('h3','Hangisi şu ülkenin komşusu: '+c.ad+'?'),'buyuk')}
+ else{const a=mix(db.filter(yeni))[0],b=mix(db.filter(c=>yeni(c)&&c[id]!==a[id]))[0];opts=[a,b];gorulen.add(a.ad);gorulen.add(b.ad);right=a[id]>b[id]?a:b;add('h3',id==='alan'?'Yüzölçümü hangisinin daha büyük?':'Nüfusu hangisinin daha fazla?')}
+ opts=mix(opts);const bs=opts.map(o=>{const b=add('button',label(o));if(id!=='baskent')bayrak(o,b);return b});
+ bs.forEach((b,j)=>b.onclick=()=>{const win=opts[j]===right;bs.forEach((x,m)=>{x.disabled=true;x.style.color='#000';if(opts[m]===right)x.className='ok';if(id==='alan')x.append(`: ${opts[m].alan} bin km²`);if(id==='nufus')x.append(`: ${opts[m].nufus} milyon`)});if(!win)b.className='no';const devam=add('button','Devam et');devam.className='devam';devam.onclick=()=>play(db,i+1,score+win)})
+}
+fetch('countries.json').then(r=>r.json()).then(db=>play(db,0,0)).catch(()=>app.textContent='Ülke listesi yüklenemedi. Sayfayı yenile.');
+</script>
+</body>
+</html>
