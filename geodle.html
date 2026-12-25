@@ -7,12 +7,12 @@
     <meta name="description" content="Ülke Tahmin ile coğrafi bilginizi test edin! Nüfus, alan ve kıta ipuçlarını kullanarak hedef ülkeyi bulun.">
     
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
-        h1 { color: #f8fafc; margin-bottom: 30px; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f2e8cf; color: #000; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        h1 { color: #000; margin-bottom: 30px; }
         .controls { width: 100%; max-width: 450px; position: relative; }
-        #countryInput { width: 100%; padding: 15px; border: 2px solid #3b82f6; border-radius: 12px; background: #1e293b; color: white; font-size: 16px; box-sizing: border-box; }
-        .suggestions-box { position: absolute; top: 100%; left: 0; width: 100%; background: #1e293b; border: 2px solid #3b82f6; border-radius: 0 0 12px 12px; z-index: 10; display: none; }
-        .suggestion-item { padding: 12px; cursor: pointer; border-bottom: 1px solid #334155; font-weight: bold; }
+        #countryInput { width: 100%; padding: 15px; border: 3px solid #000; border-radius: 14px; background: #fff; color: #000; font-size: 16px; box-sizing: border-box; }
+        .suggestions-box { position: absolute; top: 100%; left: 0; width: 100%; background: #fff; border: 3px solid #000; border-radius: 0 0 12px 12px; z-index: 10; display: none; }
+        .suggestion-item { padding: 12px; cursor: pointer; border-bottom: 1px solid #ddd; font-weight: bold; }
         .suggestion-item:hover { background-color: #3b82f6; }
         .guess-card { border: 2px solid #333; border-radius: 15px; padding: 15px; margin: 10px auto; background: #fff; width: 450px; color: #000; }
         .guess-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
@@ -20,7 +20,7 @@
         .match-c { background-color: #9cdb9c !important; } 
         .mismatch-c { background-color: #ff8a8a !important; }
         .neutral-c { background-color: #f0f0f0 !important; }
-        .win-msg { font-size: 24px; font-weight: bold; color: #50fa7b; margin: 20px; display: none; }
+        .win-msg { font-size: 24px; font-weight: bold; color: #1f9d55; margin: 20px; display: none; }
         .reset-btn { margin-top: 10px; padding: 12px 25px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; display: none; }
         @media (prefers-reduced-motion: no-preference) {
             .guess-card { animation: kart .4s ease-out; }
@@ -31,9 +31,11 @@
         @keyframes kart { from { opacity: 0; transform: translateY(-20px) scale(.95); } }
         @keyframes cevir { from { opacity: 0; transform: rotateX(90deg); } }
     </style>
+<script src="tema.js"></script>
 </head>
 <body>
 
+    <a href="index.html" class="back-btn" style="align-self:flex-start;color:#000;font-weight:700">Ana sayfa</a>
     <h1>Ülke Tahmin</h1>
     <div class="controls">
         <input type="text" id="countryInput" placeholder="Bir ülke yazın..." autocomplete="off">
@@ -42,6 +44,7 @@
     
     <div id="winDisplay" class="win-msg">Tebrikler, Bildin!</div>
     <button id="resetBtn" class="reset-btn" onclick="location.reload()">Yeniden Oyna</button>
+    <a href="index.html" id="anaBtn" class="reset-btn" style="text-decoration:none">Ana sayfaya dön</a>
     <div id="gameGrid"></div>
 
     <!-- Firebase SDK -->
@@ -127,6 +130,7 @@
                 input.style.display = "none";
                 document.getElementById('winDisplay').style.display = "block";
                 document.getElementById('resetBtn').style.display = "block";
+                document.getElementById('anaBtn').style.display = "block";
             }
             input.value = ''; suggestionsBox.style.display = 'none';
         }

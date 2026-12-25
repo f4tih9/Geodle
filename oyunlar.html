@@ -153,6 +153,7 @@
 .panel img.bayrak.buyuk{display:block;width:180px;margin:12px auto}
 .panel button.devam{background:#2f6fed;color:#fff}
 </style>
+<script src="tema.js"></script>
 </head>
 <body>
 <div class="app-container">
@@ -185,11 +186,11 @@ function play(db,i,score){
  const yeni=c=>!gorulen.has(c.ad);
  app.innerHTML='';add('img','').src='ikon-'+id+'.svg';app.lastChild.className='art';app.lastChild.alt='';add('h2',names[id]);
  const bar=add('div','');bar.className='bar';const dolu=bar.appendChild(document.createElement('i'));dolu.style.width=Math.max(i-1,0)*10+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>dolu.style.width=i*10+'%'));
- if(i===10){if(score>=7&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let k=0;k<60;k++){const p=document.createElement('i');p.className='konfeti';p.style.cssText=`left:${Math.random()*100}%;background:hsl(${k*47},85%,60%);animation-delay:${Math.random()}s`;document.body.append(p);setTimeout(()=>p.remove(),4000)}add('p',`10 sorudan ${score} doğru.`);add('button','Tekrar oyna').onclick=()=>play(db,0,0);return}
+ if(i===10){if(score>=7&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let k=0;k<60;k++){const p=document.createElement('i');p.className='konfeti';p.style.cssText=`left:${Math.random()*100}%;background:hsl(${k*47},85%,60%);animation-delay:${Math.random()}s`;document.body.append(p);setTimeout(()=>p.remove(),4000)}add('p',`10 sorudan ${score} doğru.`);add('button','Tekrar oyna').onclick=()=>play(db,0,0);add('button','Ana sayfaya dön').onclick=()=>location.href='index.html';return}
  add('p',`Soru ${i+1}/10, puan ${score}`);
  let opts,right,label=c=>c.ad;
  if(id==='baskent'){const pool=db.filter(c=>caps[c.kod.toLowerCase()]);right=mix(pool.filter(yeni))[0];gorulen.add(right.ad);opts=[right,...mix(pool.filter(c=>c!==right)).slice(0,3)];label=c=>caps[c.kod.toLowerCase()];add('h3',right.ad+' ülkesinin başkenti neresi?');const ust=app.querySelector('.art');ust.src=`https://flagcdn.com/w320/${right.kod.toLowerCase()}.png`;ust.className='bayrak buyuk'}
- else if(id==='komsu'){const find=n=>db.find(c=>c.ad===n);const uygun=n=>find(n)&&yeni(find(n));const c=mix(db.filter(c=>yeni(c)&&c.komsular.some(uygun)))[0];right=find(mix(c.komsular.filter(uygun))[0]);opts=[right,...mix(db.filter(o=>o!==c&&yeni(o)&&!c.komsular.includes(o.ad))).slice(0,3)];[c,...opts].forEach(o=>gorulen.add(o.ad));bayrak(c,add('h3','Hangisi şu ülkenin komşusu: '+c.ad+'?'),'buyuk')}
+ else if(id==='komsu'){const find=n=>db.find(c=>c.ad===n);const uygun=n=>find(n)&&yeni(find(n));const c=mix(db.filter(c=>yeni(c)&&c.komsular.some(uygun)))[0];right=find(mix(c.komsular.filter(uygun))[0]);opts=[right,...mix(db.filter(o=>o!==c&&yeni(o)&&!c.komsular.includes(o.ad))).slice(0,3)];[c,...opts].forEach(o=>gorulen.add(o.ad));add('h3','Hangisi şu ülkenin komşusu: '+c.ad+'?');const ust=app.querySelector('.art');ust.src=`https://flagcdn.com/w320/${c.kod.toLowerCase()}.png`;ust.className='bayrak buyuk'}
  else{const a=mix(db.filter(yeni))[0],b=mix(db.filter(c=>yeni(c)&&c[id]!==a[id]))[0];opts=[a,b];gorulen.add(a.ad);gorulen.add(b.ad);right=a[id]>b[id]?a:b;add('h3',id==='alan'?'Yüzölçümü hangisinin daha büyük?':'Nüfusu hangisinin daha fazla?')}
  opts=mix(opts);const bs=opts.map(o=>{const b=add('button',label(o));if(id!=='baskent')bayrak(o,b);return b});
  bs.forEach((b,j)=>b.onclick=()=>{const win=opts[j]===right;bs.forEach((x,m)=>{x.disabled=true;x.style.color='#000';if(opts[m]===right)x.className='ok';if(id==='alan')x.append(`: ${opts[m].alan} bin km²`);if(id==='nufus')x.append(`: ${opts[m].nufus} milyon`)});if(!win)b.className='no';const devam=add('button','Devam et');devam.className='devam';devam.onclick=()=>play(db,i+1,score+win)})

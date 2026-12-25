@@ -153,6 +153,7 @@
 .games-grid .game-card:nth-child(5){animation-delay:.32s}.games-grid .game-card:nth-child(6){animation-delay:.4s}
 @media(max-width:600px){.games-grid{grid-template-columns:repeat(2,1fr);gap:14px}.games-grid .game-card{font-size:16px}}
 </style>
+<script src="tema.js"></script>
 </head>
 <body>
 
@@ -170,13 +171,16 @@
                 <span class="logo-text">Ülke Tahmin</span>
             </div>
             
-            <button class="profile-btn">
+            <div style="display:flex;gap:14px;align-items:center">
+<button id="temaBtn" type="button" style="border:2px solid currentColor;border-radius:12px;background:none;color:inherit;padding:6px 12px;font-weight:700;cursor:pointer">Gece modu</button>
+<button class="profile-btn">
                 <span>Profil</span>
                 <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
                 </svg>
             </button>
+</div>
         </header>
 
         <!-- İçerik -->

@@ -1,0 +1,20 @@
+// Gündüz / gece modu: seçim tarayıcıda saklanır, bütün sayfalar kullanır
+(function(){
+const N='html[data-tema=gece] ';
+const css=`body{background:#0f172a!important;color:#f8fafc!important}
+.header,.panel,main.game-card{background:#1e293b!important;border-color:#3b82f6!important;box-shadow:4px 4px 0 #000!important;color:#f8fafc}
+.logo-text,.section-title,.profile-btn,.progress-text,.score-text,.back-btn,h1{color:#f8fafc!important}
+.back-btn svg,.profile-icon{stroke:#f8fafc}
+.panel button:not(.ok):not(.no):not(.devam),.option-btn:not(.correct):not(.wrong){background:#0f172a!important;color:#f8fafc!important;border-color:#3b82f6!important}
+#countryInput,.suggestions-box{background:#1e293b!important;color:#f8fafc!important;border-color:#3b82f6!important}
+.suggestion-item{border-color:#334155!important}`;
+const s=document.createElement('style');
+s.textContent=css.replace(/^([^{]+)\{/gm,(m,sec)=>sec.split(',').map(x=>N+x.trim()).join(',')+'{');
+document.head.appendChild(s);
+function oku(){try{return localStorage.getItem('tema')}catch(e){return null}}
+let tema=oku()||'gunduz';
+function uygula(){document.documentElement.dataset.tema=tema;const b=document.getElementById('temaBtn');if(b)b.textContent=tema==='gece'?'Gündüz modu':'Gece modu'}
+uygula();
+document.addEventListener('DOMContentLoaded',()=>{uygula();const b=document.getElementById('temaBtn');if(b)b.onclick=()=>{tema=tema==='gece'?'gunduz':'gece';try{localStorage.setItem('tema',tema)}catch(e){}uygula()}});
+window.addEventListener('pageshow',()=>{tema=oku()||tema;uygula()});
+})();
