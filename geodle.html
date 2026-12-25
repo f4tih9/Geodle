@@ -22,6 +22,14 @@
         .neutral-c { background-color: #f0f0f0 !important; }
         .win-msg { font-size: 24px; font-weight: bold; color: #50fa7b; margin: 20px; display: none; }
         .reset-btn { margin-top: 10px; padding: 12px 25px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; display: none; }
+        @media (prefers-reduced-motion: no-preference) {
+            .guess-card { animation: kart .4s ease-out; }
+            .box { animation: cevir .5s backwards; }
+            .box:nth-child(2){animation-delay:.1s}.box:nth-child(3){animation-delay:.2s}.box:nth-child(4){animation-delay:.3s}.box:nth-child(5){animation-delay:.4s}.box:nth-child(6){animation-delay:.5s}
+            .win-msg { animation: kart .6s; }
+        }
+        @keyframes kart { from { opacity: 0; transform: translateY(-20px) scale(.95); } }
+        @keyframes cevir { from { opacity: 0; transform: rotateX(90deg); } }
     </style>
 </head>
 <body>

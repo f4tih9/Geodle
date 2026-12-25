@@ -136,6 +136,19 @@
 .panel button{display:block;width:100%;margin-top:14px;padding:14px;font-size:17px;font-weight:700;color:#000;background:#fff;border:3px solid #000;border-radius:14px;cursor:pointer}
 .panel button.ok{background:#8ce1a6}.panel button.no{background:#ff8a8a}
 .panel img{width:220px;max-width:100%;border:2px solid #000;margin-top:14px}
+.bar{height:14px;border:3px solid #000;border-radius:9px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:#8ce1a6;transition:width .5s}
+.art{width:180px;max-width:100%;background:#85c9f2;border-radius:18px}
+.konfeti{position:fixed;top:-20px;width:10px;height:16px;pointer-events:none;animation:dus 2.5s ease-in forwards}
+@keyframes dus{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:no-preference){
+.panel button{animation:gir .35s backwards;transition:transform .15s}
+.panel button:nth-of-type(2){animation-delay:.07s}.panel button:nth-of-type(3){animation-delay:.14s}.panel button:nth-of-type(4){animation-delay:.21s}
+.panel button:enabled:hover{transform:translateY(-3px)}
+.panel button.ok{animation:zipla .5s}.panel button.no{animation:salla .4s}}
+@keyframes gir{from{opacity:0;transform:translateX(30px)}}
+@keyframes zipla{40%{transform:scale(1.06)}}
+@keyframes salla{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 </style>
 </head>
 <body>
@@ -163,8 +176,9 @@ const names={baskent:'Başkent turu',alan:'Hangisi daha büyük?',nufus:'Nüfus 
 let id=new URLSearchParams(location.search).get('oyun');if(!names[id])id='baskent';
 function add(tag,text){const e=document.createElement(tag);e.textContent=text;app.append(e);return e}
 function play(db,i,score){
- app.innerHTML='';add('h2',names[id]);
- if(i===10){add('p',`10 sorudan ${score} doğru.`);add('button','Tekrar oyna').onclick=()=>play(db,0,0);return}
+ app.innerHTML='';add('img','').src='ikon-'+id+'.svg';app.lastChild.className='art';app.lastChild.alt='';add('h2',names[id]);
+ const bar=add('div','');bar.className='bar';const dolu=bar.appendChild(document.createElement('i'));dolu.style.width=Math.max(i-1,0)*10+'%';requestAnimationFrame(()=>requestAnimationFrame(()=>dolu.style.width=i*10+'%'));
+ if(i===10){if(score>=7&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let k=0;k<60;k++){const p=document.createElement('i');p.className='konfeti';p.style.cssText=`left:${Math.random()*100}%;background:hsl(${k*47},85%,60%);animation-delay:${Math.random()}s`;document.body.append(p);setTimeout(()=>p.remove(),4000)}add('p',`10 sorudan ${score} doğru.`);add('button','Tekrar oyna').onclick=()=>play(db,0,0);return}
  add('p',`Soru ${i+1}/10, puan ${score}`);
  let opts,right,label=c=>c.ad;
  if(id==='baskent'){const pool=mix(db.filter(c=>caps[c.kod.toLowerCase()]));opts=pool.slice(0,4);right=opts[0];label=c=>caps[c.kod.toLowerCase()];add('h3',right.ad+' ülkesinin başkenti neresi?')}

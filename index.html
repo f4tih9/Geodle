@@ -130,7 +130,29 @@
         .text-card { flex-direction: column; gap: 10px; color: #000; text-align: center; font-size: 20px; font-weight: 700; padding: 14px; }
         .text-card b { font-size: 56px; }
         @media (max-width: 480px) { .game-card { width: calc(50% - 10px); height: auto; aspect-ratio: 1; } }
-    </style>
+
+        .text-card { padding: 6px; gap: 6px; font-size: 17px; }
+        .game-card.text-card img { flex: 1; min-height: 0; }
+        @media (prefers-reduced-motion: no-preference) {
+            .game-card { animation: gel .5s backwards; }
+            .game-card:nth-child(2) { animation-delay: .08s; }
+            .game-card:nth-child(3) { animation-delay: .16s; }
+            .game-card:nth-child(4) { animation-delay: .24s; }
+            .game-card img { transition: transform .3s; }
+            .game-card:hover img { transform: scale(1.07) rotate(-2deg); }
+            .logo-icon { animation: don 1.2s ease-out; }
+        }
+        @keyframes gel { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+        @keyframes don { from { transform: rotate(-360deg); } }
+    
+.games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.games-grid .game-card{width:auto;height:auto;aspect-ratio:1;flex-direction:column;border:0;border-radius:18px;padding:12px;box-shadow:0 5px 0 rgba(0,0,0,.2);color:#222;font-size:20px;font-weight:800;text-align:center}
+.games-grid .game-card:hover{transform:translateY(-6px);box-shadow:0 11px 0 rgba(0,0,0,.18)}
+.games-grid .game-card:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.games-grid .game-card img{width:100%;height:auto;flex:1;min-height:0;object-fit:contain;border-radius:0}
+.games-grid .game-card:nth-child(5){animation-delay:.32s}.games-grid .game-card:nth-child(6){animation-delay:.4s}
+@media(max-width:600px){.games-grid{grid-template-columns:repeat(2,1fr);gap:14px}.games-grid .game-card{font-size:16px}}
+</style>
 </head>
 <body>
 
@@ -159,29 +181,16 @@
 
         <!-- İçerik -->
         <main>
-            <h2 class="section-title">Tahmin oyunları</h2>
-            <div class="games-grid">
-                
-                <!-- 1. OYUN: Ülke Tahmin (Yeşil) -->
-                <a href="geodle.html" class="game-card card-green">
-                    <img src="ulke-tahmin.jpg.png" alt="Ülke Tahmin Oyunu">
-                </a>
-
-                <!-- 2. OYUN: Bayrak Tahmin (Mavi) -->
-                <a href="bayrak-tahmin.html" class="game-card card-blue">
-                    <img src="bayrak-tahmin.jpg" alt="Bayrak Tahmin Oyunu">
-                </a>
-
-            </div>
-
-            <h2 class="section-title">Hızlı testler</h2>
-            <div class="games-grid">
-                <a href="oyunlar.html?oyun=baskent" class="game-card text-card" style="background:#ffd6a5"><b>🏛️</b>Başkent turu</a>
-                <a href="oyunlar.html?oyun=alan" class="game-card text-card" style="background:#cdb4f6"><b>🗺️</b>Hangisi daha büyük?</a>
-                <a href="oyunlar.html?oyun=nufus" class="game-card text-card" style="background:#ffadad"><b>👥</b>Nüfus düellosu</a>
-                <a href="oyunlar.html?oyun=komsu" class="game-card text-card" style="background:#fdf08a"><b>🤝</b>Komşu avı</a>
-            </div>
-        </main>
+<h2 class="section-title">Oyunlar</h2>
+<div class="games-grid">
+<a href="geodle.html" class="game-card" style="background:#8fd175"><img src="ikon-ulke.svg" alt=""><span>Ülke tahmin</span></a>
+<a href="bayrak-tahmin.html" class="game-card" style="background:#85c9f2"><img src="ikon-bayrak.svg" alt=""><span>Bayrak tahmin</span></a>
+<a href="oyunlar.html?oyun=baskent" class="game-card" style="background:#fbb566"><img src="ikon-baskent.svg" alt=""><span>Başkent turu</span></a>
+<a href="oyunlar.html?oyun=alan" class="game-card" style="background:#cba9fb"><img src="ikon-alan.svg" alt=""><span>Hangisi büyük?</span></a>
+<a href="oyunlar.html?oyun=nufus" class="game-card" style="background:#f89bc0"><img src="ikon-nufus.svg" alt=""><span>Nüfus düellosu</span></a>
+<a href="oyunlar.html?oyun=komsu" class="game-card" style="background:#f8cf57"><img src="ikon-komsu.svg" alt=""><span>Komşu avı</span></a>
+</div>
+</main>
     </div>
 
 </body>
