@@ -149,6 +149,8 @@
 @keyframes gir{from{opacity:0;transform:translateX(30px)}}
 @keyframes zipla{40%{transform:scale(1.06)}}
 @keyframes salla{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.panel img.bayrak{width:48px;margin:0 12px 0 0;vertical-align:middle;border:1px solid #000}
+.panel img.bayrak.buyuk{display:block;width:180px;margin:12px auto}
 </style>
 </head>
 <body>
@@ -173,6 +175,7 @@
 const app=document.getElementById('app'),mix=a=>[...a].sort(()=>Math.random()-.5);
 const caps={tr:'Ankara',de:'Berlin',fr:'Paris',it:'Roma',es:'Madrid',gr:'Atina',pl:'Varşova',se:'Stockholm',no:'Oslo',ru:'Moskova',eg:'Kahire',ng:'Abuja',ke:'Nairobi',ma:'Rabat',ir:'Tahran',in:'Yeni Delhi',cn:'Pekin',jp:'Tokyo',kr:'Seul',id:'Cakarta',au:'Canberra',nz:'Wellington',ca:'Ottawa',us:'Washington',mx:'Meksiko',br:'Brasília',ar:'Buenos Aires',pe:'Lima',co:'Bogotá',bg:'Sofya',ge:'Tiflis',az:'Bakü',iq:'Bağdat',sy:'Şam',at:'Viyana',ch:'Bern',pt:'Lizbon',nl:'Amsterdam',be:'Brüksel',ua:'Kiev'};
 const names={baskent:'Başkent turu',alan:'Hangisi daha büyük?',nufus:'Nüfus düellosu',komsu:'Komşu avı'};
+function bayrak(c,el,cls=''){const f=document.createElement('img');f.src=`https://flagcdn.com/w320/${c.kod.toLowerCase()}.png`;f.alt='';f.className='bayrak '+cls;el.prepend(f)}
 let id=new URLSearchParams(location.search).get('oyun');if(!names[id])id='baskent';
 function add(tag,text){const e=document.createElement(tag);e.textContent=text;app.append(e);return e}
 function play(db,i,score){
@@ -181,11 +184,11 @@ function play(db,i,score){
  if(i===10){if(score>=7&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let k=0;k<60;k++){const p=document.createElement('i');p.className='konfeti';p.style.cssText=`left:${Math.random()*100}%;background:hsl(${k*47},85%,60%);animation-delay:${Math.random()}s`;document.body.append(p);setTimeout(()=>p.remove(),4000)}add('p',`10 sorudan ${score} doğru.`);add('button','Tekrar oyna').onclick=()=>play(db,0,0);return}
  add('p',`Soru ${i+1}/10, puan ${score}`);
  let opts,right,label=c=>c.ad;
- if(id==='baskent'){const pool=mix(db.filter(c=>caps[c.kod.toLowerCase()]));opts=pool.slice(0,4);right=opts[0];label=c=>caps[c.kod.toLowerCase()];add('h3',right.ad+' ülkesinin başkenti neresi?')}
- else if(id==='komsu'){const find=n=>db.find(c=>c.ad===n);const c=mix(db.filter(c=>c.komsular.some(find)))[0];right=find(mix(c.komsular.filter(find))[0]);opts=[right,...mix(db.filter(o=>o!==c&&!c.komsular.includes(o.ad))).slice(0,3)];add('h3','Hangisi şu ülkenin komşusu: '+c.ad+'?')}
+ if(id==='baskent'){const pool=mix(db.filter(c=>caps[c.kod.toLowerCase()]));opts=pool.slice(0,4);right=opts[0];label=c=>caps[c.kod.toLowerCase()];bayrak(right,add('h3',right.ad+' ülkesinin başkenti neresi?'),'buyuk')}
+ else if(id==='komsu'){const find=n=>db.find(c=>c.ad===n);const c=mix(db.filter(c=>c.komsular.some(find)))[0];right=find(mix(c.komsular.filter(find))[0]);opts=[right,...mix(db.filter(o=>o!==c&&!c.komsular.includes(o.ad))).slice(0,3)];bayrak(c,add('h3','Hangisi şu ülkenin komşusu: '+c.ad+'?'),'buyuk')}
  else{const a=mix(db)[0],b=mix(db.filter(c=>c[id]!==a[id]))[0];opts=[a,b];right=a[id]>b[id]?a:b;add('h3',id==='alan'?'Yüzölçümü hangisinin daha büyük?':'Nüfusu hangisinin daha fazla?')}
- opts=mix(opts);const bs=opts.map(o=>add('button',label(o)));
- bs.forEach((b,j)=>b.onclick=()=>{const win=opts[j]===right;bs.forEach((x,m)=>{x.disabled=true;x.style.color='#000';if(opts[m]===right)x.className='ok';if(id==='alan')x.textContent+=`: ${opts[m].alan} bin km²`;if(id==='nufus')x.textContent+=`: ${opts[m].nufus} milyon`});if(!win)b.className='no';add('button','Devam et').onclick=()=>play(db,i+1,score+win)})
+ opts=mix(opts);const bs=opts.map(o=>{const b=add('button',label(o));if(id!=='baskent')bayrak(o,b);return b});
+ bs.forEach((b,j)=>b.onclick=()=>{const win=opts[j]===right;bs.forEach((x,m)=>{x.disabled=true;x.style.color='#000';if(opts[m]===right)x.className='ok';if(id==='alan')x.append(`: ${opts[m].alan} bin km²`);if(id==='nufus')x.append(`: ${opts[m].nufus} milyon`)});if(!win)b.className='no';add('button','Devam et').onclick=()=>play(db,i+1,score+win)})
 }
 fetch('countries.json').then(r=>r.json()).then(db=>play(db,0,0)).catch(()=>app.textContent='Ülke listesi yüklenemedi. Sayfayı yenile.');
 </script>
